@@ -135,14 +135,12 @@ The APK will be generated at `build/app/outputs/flutter-apk/app-release.apk`.
 
 ## Screenshots
 
-Place your device screenshots inside `screenshots/` with the filenames below so they render automatically on GitHub:
-
 ### Authentication & Task List
 | Login | Register | Home (Light) | Home (Dark) |
 | :---: | :---: | :---: | :---: |
-| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) | ![Home Light](screenshots/home_light.png) | ![Home Dark](screenshots/home_dark.png) |
+| ![Login](screenshots/login.jpg) | ![Register](screenshots/register.jpg) | ![Home Light](screenshots/home_light.jpg) | ![Home Dark](screenshots/home_dark.jpg) |
 
 ### Task Creation, Pickers & Actions
 | Add / Edit Task (Light) | Add / Edit Task (Dark) | Date Picker | Time Picker | Delete Confirmation |
 | :---: | :---: | :---: | :---: | :---: |
-| ![Task Form](screenshots/task_form.png) | ![Task Form Dark](screenshots/task_form_dark.png) | ![Date Picker](screenshots/date_picker.png) | ![Time Picker](screenshots/time_picker.png) | ![Delete Confirmation](screenshots/delete_confirm.png) |
+| ![Task Form](screenshots/task_form.jpg) | ![Task Form Dark](screenshots/task_form_dark.jpg) | ![Date Picker](screenshots/date_picker.jpg) | ![Time Picker](screenshots/time_picker.jpg) | ![Delete Confirmation](screenshots/delete_confirm.jpg) |
