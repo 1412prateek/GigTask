@@ -1,0 +1,138 @@
+# GigTask – Gig Worker Task Manager
+
+GigTask is a Flutter task management application built for gig workers—couriers, drivers, technicians, and shift-based contractors—who manage daily deliveries, client deliverables, and deadlines on the move.
+
+## Features
+
+- **Firebase Authentication**: Register, sign in, and sign out with email and password, form validation, friendly error messages, and persistent session handling.
+- **Cloud Firestore Sync**: Tasks are stored per user at `users/{uid}/tasks/{taskId}` with real-time updates.
+- **Offline Caching with Hive**: Task snapshots are cached locally in a Hive `Box<String>` keyed by `uid`, providing instant startup data and cached read fallback when remote updates are unavailable. Hive stores cached snapshots rather than acting as an independent offline-first write queue; writes rely on Cloud Firestore. The local cache is cleared on sign-out.
+- **Task Management**: Create, edit, view, and delete tasks with title, description, due date & time, priority (`Low`, `Medium`, `High`), and completion toggle. Deleting a task asks for confirmation and offers an **Undo** action.
+- **Client-Side Filtering & Sorting**: Filter by status (`All`, `Incomplete`, `Completed`), priority (`All`, `High`, `Medium`, `Low`), or search query. Tasks are always sorted by `dueDate` ascending with `createdAt` as tie-breaker.
+- **Overdue Highlighting & Summary**: Visual highlighting for overdue incomplete tasks, plus a live summary strip (`Total`, `Completed`, `Overdue`).
+- **Material 3 UI**: Responsive light and dark themes following the system setting.
+
+## Testing & Platform Compatibility
+
+- The application has been developed using Flutter with cross-platform architecture.
+- All development, functional testing, and UI verification have been performed on Android devices.
+- iOS-specific testing has not been performed due to current device availability and testing environment constraints.
+- iOS compatibility has not yet been independently verified.
+
+The project is structured to support both Android and iOS, but the current tested and verified platform is Android.
+
+## Engineering Highlights
+
+- Feature-based Clean Architecture with separate `data`, `domain`, and `presentation` layers.
+- Dependency injection and reactive state management using Riverpod.
+- Repository pattern abstracting Cloud Firestore and local Hive snapshot storage.
+- Real-time Firestore task synchronization scoped per user via security rules.
+- Client-side combined filtering and deterministic task sorting (`dueDate` ascending, `createdAt` tie-breaker).
+- Hand-written test fakes for isolated unit and widget testing.
+
+## Tech Stack
+
+- **Framework**: Flutter & Dart (null-safe)
+- **Architecture**: Clean Architecture (`domain` / `data` / `presentation`)
+- **State Management**: Riverpod (`flutter_riverpod` — `Notifier`, `AsyncNotifier`, `StreamProvider`, no code generation)
+- **Authentication**: `firebase_auth`
+- **Cloud Database**: `cloud_firestore`
+- **Local Storage**: `hive` + `hive_flutter` (JSON-serialized `Box<String>`)
+- **Utilities**: `equatable`, `intl`
+- **Testing**: `flutter_test` with hand-written fakes
+
+## Architecture
+
+```
+┌──────────────────────────────────────────────────────────┐
+│                     Presentation Layer                   │
+│   Pages & Widgets ──▶ Riverpod Notifiers / Providers     │
+└───────────────────────────┬──────────────────────────────┘
+                            │ depends on
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│                       Domain Layer                       │
+│   Entities (Equatable) · Abstract Repos · Use Cases      │
+└───────────────────────────▲──────────────────────────────┘
+                            │ implemented by
+                            │
+┌───────────────────────────┴──────────────────────────────┐
+│                        Data Layer                        │
+│   Models · Remote DataSource (Firebase) · Local (Hive)   │
+└──────────────────────────────────────────────────────────┘
+```
+
+## Folder Structure
+
+```
+lib/
+├── core/
+│   ├── constants/        # App strings, Firestore collection & Hive box names
+│   ├── errors/           # Failure classes (AuthFailure, ServerFailure, CacheFailure)
+│   ├── theme/            # Material 3 light & dark ThemeData
+│   └── utils/            # Validators and date formatting helpers
+├── features/
+│   ├── auth/
+│   │   ├── data/         # FirebaseAuth data source & repository implementation
+│   │   ├── domain/       # AppUser entity, AuthRepository, use cases
+│   │   └── presentation/ # Auth providers, LoginPage, RegisterPage, widgets
+│   └── tasks/
+│       ├── data/         # TaskModel, Firestore & Hive data sources, repo impl
+│       ├── domain/       # Task entity, enums, TaskRepository, use cases
+│       └── presentation/ # Task providers, HomePage, TaskFormPage, widgets
+├── shared/widgets/       # Reusable PrimaryButton & LoadingOverlay
+├── firebase_options.dart # Generated by FlutterFire CLI
+└── main.dart             # App initialization & AuthGate
+```
+
+## Firebase Setup
+
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com).
+2. Enable **Authentication → Sign-in method → Email/Password**.
+3. Create a **Cloud Firestore** database in production mode.
+4. Save the security rules in `firestore.rules` at the project root and publish them through the Firebase Console or Firebase CLI:
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{userId}/tasks/{taskId} {
+         allow read, write: if request.auth != null && request.auth.uid == userId;
+       }
+     }
+   }
+   ```
+5. Configure FlutterFire for your target platforms (this generates `lib/firebase_options.dart` and platform config files):
+   ```bash
+   # Install Firebase CLI and FlutterFire CLI if not already installed
+   firebase login
+   dart pub global activate flutterfire_cli
+
+   # Configure Firebase for the project
+   flutterfire configure --project=<your-firebase-project-id>
+   ```
+
+## Running the App
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Running Tests
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Building the Release APK
+
+```bash
+flutter build apk --release
+```
+
+The APK will be generated at `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Screenshots
+
+_Add screenshots of Login, Register, Home (Light & Dark), and Add/Edit Task screens here._

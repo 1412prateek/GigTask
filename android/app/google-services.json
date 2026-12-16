@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "505406606043",
+    "project_id": "gigtask-e1dea",
+    "storage_bucket": "gigtask-e1dea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:505406606043:android:83eb376e873df292dd9afe",
+        "android_client_info": {
+          "package_name": "com.rcc.gigtask"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8EyBiJhoFV2z3bjvXO02qYtiBG4skSAQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
