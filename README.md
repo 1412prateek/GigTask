@@ -135,8 +135,14 @@ The APK will be generated at `build/app/outputs/flutter-apk/app-release.apk`.
 
 ## Screenshots
 
-Place your device screenshots inside the `screenshots/` directory with the filenames below so they render automatically on GitHub:
+Place your device screenshots inside `screenshots/` with the filenames below so they render automatically on GitHub:
 
-| Login | Register | Home (Light) | Home (Dark) | Add / Edit Task |
+### Authentication & Task List
+| Login | Register | Home (Light) | Home (Dark) |
+| :---: | :---: | :---: | :---: |
+| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) | ![Home Light](screenshots/home_light.png) | ![Home Dark](screenshots/home_dark.png) |
+
+### Task Creation, Pickers & Actions
+| Add / Edit Task (Light) | Add / Edit Task (Dark) | Date Picker | Time Picker | Delete Confirmation |
 | :---: | :---: | :---: | :---: | :---: |
-| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) | ![Home Light](screenshots/home_light.png) | ![Home Dark](screenshots/home_dark.png) | ![Task Form](screenshots/task_form.png) |
+| ![Task Form](screenshots/task_form.png) | ![Task Form Dark](screenshots/task_form_dark.png) | ![Date Picker](screenshots/date_picker.png) | ![Time Picker](screenshots/time_picker.png) | ![Delete Confirmation](screenshots/delete_confirm.png) |
