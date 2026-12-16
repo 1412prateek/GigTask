@@ -135,4 +135,8 @@ The APK will be generated at `build/app/outputs/flutter-apk/app-release.apk`.
 
 ## Screenshots
 
-_Add screenshots of Login, Register, Home (Light & Dark), and Add/Edit Task screens here._
+Place your device screenshots inside the `screenshots/` directory with the filenames below so they render automatically on GitHub:
+
+| Login | Register | Home (Light) | Home (Dark) | Add / Edit Task |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) | ![Home Light](screenshots/home_light.png) | ![Home Dark](screenshots/home_dark.png) | ![Task Form](screenshots/task_form.png) |

@@ -82,8 +82,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 children: [
                   const AuthHeader(
                     title: 'Welcome back',
-                    subtitle:
-                        'Sign in to view your shifts, deliveries, and daily tasks.',
+                    subtitle: 'Sign in to continue',
                   ),
                   const SizedBox(height: 24),
                   Container(
@@ -198,23 +197,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        'New to GigTask?',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: isLoading ? null : _openRegister,
-                        child: const Text('Create an account'),
-                      ),
-                    ],
                   ),
                 ],
               ),

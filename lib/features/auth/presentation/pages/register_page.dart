@@ -81,9 +81,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const AuthHeader(
-                    title: 'Create your account',
-                    subtitle:
-                        'Keep your gig schedule and task priorities synced offline.',
+                    title: 'Create account',
+                    subtitle: 'Get started with GigTask',
                   ),
                   const SizedBox(height: 24),
                   Container(
@@ -232,25 +231,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        'Already have an account?',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: isLoading
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        child: const Text('Sign in'),
-                      ),
-                    ],
                   ),
                 ],
               ),
